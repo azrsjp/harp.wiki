@@ -23,8 +23,17 @@
 | [#LNOBJ](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#LNOBJ) | 36進数値 | ロングノートの終端部分を表現する。 #WAVXXの`XX`部分を指定する。#WAVXXが定義されている必要はない。 終端を示すノートの1つ手前のノートがLNになるため，専用チャンネルを指定しなくともLNを表現可能になる。 |
 | [#WAV00](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#LANDMINE) | 文字列　ファイル名 | 地雷用音声ファイル |
 | [#WAV[01-ZZ]](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#WAVXX) | 文字列　ファイル名 | 通常ノート用音声ファイル wav,ogg,mp3など |
-| [#BMP00](https://hitkey.nekokan.dyndns.info/cmdsJP.htm) | 文字列　ファイル名 | ミス用レイヤーイメージ |
-| [#BMP[01-ZZ]](https://hitkey.nekokan.dyndns.info/cmdsJP.htm) | 文字列　ファイル名 | 通常のBGAに利用する画像ファイル。`png`,`bmp`,`jpg`,`mpg`など |
+| [#BMP00](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#BMPXX) | 文字列　ファイル名 | ミス用レイヤーイメージ |
+| [#BMP[01-ZZ]](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#BMPXX) | 文字列　ファイル名 | 通常のBGAに利用する画像ファイル。`png`,`bmp`,`jpg`,`mpg`など |
+
+# Control flow
+`#RANDOM n`, `#IF n`コマンドのネストはサポートしないものとしする。(未定義の挙動)
+
+| command | value/type/range | memo |
+|:--|:--|:--|
+| [#RANDOM n](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#RANDOM) | 整数[>0] | ランダムな整数を生成し保存する。続く `#IF n`における条件分岐に利用する。 |
+| [#IF n](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#IF) | 整数[>0] | このコマンドから次に現れる`#ENDIF`までを1つのブロックとしてみなす。直前に評価した`#RANDOM n`の値を参照し，`n`の値が一致していたらブロックを通常通り評価する。 一致していないときはブロック内の命令を評価せずスルーする。 |
+| [#ENDIF](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#ENDIF) | なし | `#IF n`とともにブロックを表現する。 |
 
 # Channel
 | number | 意味 | value/type/range | memo |
@@ -57,6 +66,21 @@
 | 可視ノート | 21 | 22 | 23 | 24 | 25 | 28 | 29 | 26 |
 | 不可視ノート | 41 | 42 | 43 | 44 | 45 | 48 | 49 | 46 |
 | ロングノート | 61 | 62 | 63 | 64 | 65 | 68 | 69 | 66 |
+
+# その他仕様メモ
+
+# 実装に関する方針メモ
+- コマンドを評価する下処理として，行頭及び行末の`半角スペース`,`全角スペース`,`タブ文字`の削除を試みる。
+- 値に文字列が期待されていないコマンドの場合はコマンド部分抽出後，`半角スペース`,`全角スペース`,`タブ文字`を試みる。以下のコマンドは正常に評価される。
+```
+#00121:  FFFFFF  OOOOOO  OOOOOO  NNNNNN
+#00122:  FF      OO  OO  OO  OO  NN  NN
+#00123:  FFFFFF  OO  OO  OO  OO  NN  NN
+#00124:  FF      OO  OO  OO  OO  NN  NN
+#00125:  FF      OOOOOO  OOOOOO  NN  NN
+```
+- 期待される範囲を逸脱した値や文字数をもつコマンドは無視し，読み飛ばす。
+- 譜面データの`Normal`, `Hyper`, `Another`の判定は`#DIFFICULTY`以外に，ファイル名(ex:`-normal`,`-n`)や`#PLAYLEVEL`, `総ノート数`をヒントにしている可能性がある。BMS譜面を覗くと定義されてたりされてなかったりするので，自力で分ける必要がありそう。
 
 参考
 - [BMS command memo (JP)](https://hitkey.nekokan.dyndns.info/cmdsJP.htm)
