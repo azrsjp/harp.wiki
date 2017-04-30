@@ -2,7 +2,7 @@
 `LunaticRave2` を基準として取捨する。その上でサポートの必要を感じた仕様については採用する。
 
 # Header
-| command | value type range | memo |
+| command | value/type/range | memo |
 |:--|:--|:--|
 | [#PLAYER](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#PLAYER) | 整数(1-4) | 1はSP，3はDP。それ以外は3として解釈。デフォルトの挙動は自動解釈。 |
 | [#RANK](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#RANK) | 整数(0-3) | 0:`VERY HARD`, 1:`HARD`, 2:`NORMAL`, 3:`EASY`。 デフォルト値は3。 |
