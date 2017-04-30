@@ -20,11 +20,10 @@
 | [#BPM[01-ZZ]](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#BPMXX) | 整数値(>0) | 負数は無視する |
 | [#STOP[01-ZZ]](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#STOPXX) | 整数値(>0) | 負数は無視する。また小数は整数値に丸める。 |
 | [#LNOBJ](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#LNOBJ) | 36進数値 | ロングノートの終端部分を表現する。 #WAVXXの`XX`部分を指定する。#WAVXXが定義されている必要はない。 終端を示すノートの1つ手前のノートがLNになるため，専用チャンネルを指定しなくともLNを表現可能になる。 |
-| [](https://hitkey.nekokan.dyndns.info/cmdsJP.htm) |  |  |
-| [](https://hitkey.nekokan.dyndns.info/cmdsJP.htm) |  |  |
-| [](https://hitkey.nekokan.dyndns.info/cmdsJP.htm) |  |  |
-| [](https://hitkey.nekokan.dyndns.info/cmdsJP.htm) |  |  |
-| [](https://hitkey.nekokan.dyndns.info/cmdsJP.htm) |  |  |
+| [#WAV00](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#LANDMINE) | 文字列　ファイル名 | 地雷用音声ファイル |
+| [#WAV[01-ZZ]](https://hitkey.nekokan.dyndns.info/cmdsJP.htm#WAVXX) | 文字列　ファイル名 | 通常ノート用音声ファイル wav,ogg,mp3など |
+| [#BMP00](https://hitkey.nekokan.dyndns.info/cmdsJP.htm) | 文字列　ファイル名 | ミス用レイヤーイメージ |
+| [#BMP[01-ZZ]](https://hitkey.nekokan.dyndns.info/cmdsJP.htm) | 文字列　ファイル名 | 通常のBGAに利用する画像ファイル。`png`,`bmp`,`jpg`,`mpg`など |
 
 # Channel
 
